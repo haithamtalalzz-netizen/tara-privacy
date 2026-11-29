@@ -1,0 +1,288 @@
+<title>دعم طارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Tara's own identity: the navy the app is painted in, and the gold of its
+     wordmark. Cairo is the typeface the app itself renders in. */
+  :root {
+    color-scheme: light;
+    --ink:      #0B1B33;
+    --body:     #2A3447;
+    --muted:    #6B7686;
+    --paper:    #FAF8F4;
+    --card:     #FFFFFF;
+    --rule:     #E4E0D8;
+    --gold:     #A8831B;
+    --gold-soft:#F3E6C4;
+    --ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ink:      #F2F5FA;
+      --body:     #C6CEDC;
+      --muted:    #8C97A8;
+      --paper:    #0A1524;
+      --card:     #10203A;
+      --rule:     #1E3454;
+      --gold:     #E3BC55;
+      --gold-soft:#1C2E17;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink:      #F2F5FA;
+    --body:     #C6CEDC;
+    --muted:    #8C97A8;
+    --paper:    #0A1524;
+    --card:     #10203A;
+    --rule:     #1E3454;
+    --gold:     #E3BC55;
+    --gold-soft:#1C2E17;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--body);
+    font-family: var(--ar);
+    line-height: 1.85;
+    padding-inline: 20px;
+    padding-block: 0 72px;
+  }
+  .wrap { max-width: 680px; margin-inline: auto; }
+
+  /* ── masthead ───────────────────────────────────────────────── */
+  header { padding-block: 44px 8px; }
+  .mark {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 800;
+    color: var(--ink);
+    margin: 10px 0 6px;
+    text-wrap: balance;
+    line-height: 1.25;
+  }
+  .updated {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* ── language switch ────────────────────────────────────────── */
+  .langs { display: flex; gap: 8px; margin-block: 22px 30px; }
+  .langs button {
+    font-family: var(--ar);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .langs button[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .langs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* ── the one sentence the whole policy is about ─────────────── */
+  .thesis {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 22px 24px;
+    margin-block: 0 40px;
+  }
+  .thesis p { margin: 0; font-size: 17.5px; font-weight: 600; color: var(--ink); }
+  .thesis .sub { margin-top: 10px; font-size: 14.5px; font-weight: 400; color: var(--body); }
+
+  /* ── sections ───────────────────────────────────────────────── */
+  section { border-top: 1px solid var(--rule); padding-block: 26px 4px; }
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  h2 .n {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    flex: none;
+  }
+  section p { margin: 0 0 12px; font-size: 15px; }
+  section ul { margin: 0 0 12px; padding-inline-start: 20px; }
+  section li { font-size: 15px; margin-bottom: 6px; }
+
+  /* ── what actually leaves the device ────────────────────────── */
+  .leaves { margin-block: 8px 16px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: start; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+  .contact {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--gold-soft);
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 4px;
+    user-select: all;
+    direction: ltr;
+  }
+  footer {
+    border-top: 1px solid var(--rule);
+    margin-top: 34px;
+    padding-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  [dir="ltr"] { text-align: left; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="mark">Tara · طارة</div>
+    <h1 id="h-ar">الدعم والمساعدة</h1>
+    <h1 id="h-en" hidden dir="ltr">Support</h1>
+    <div class="updated" id="u-ar">آخر تحديث: ٢٩ نوفمبر ٢٠٢٦</div>
+    <div class="updated" id="u-en" hidden dir="ltr">Last updated: 29 November 2026</div>
+  </header>
+
+  <div class="langs">
+    <button id="btn-ar" aria-pressed="true">عربى</button>
+    <button id="btn-en" aria-pressed="false">English</button>
+  </div>
+
+  <!-- ═══════════════════ العربية ═══════════════════ -->
+  <div id="ar">
+    <div class="thesis">
+      <p>محتاج مساعدة فى طارة؟</p>
+      <p class="sub">ابعتلنا على taraappsupport3@gmail.com — أو شوف الأسئلة اللى تحت.</p>
+    </div>
+
+    <section>
+      <h2><span class="n">01</span> التواصل معنا</h2>
+      <p>ابعتلنا على <span class="contact">taraappsupport3@gmail.com</span> — بنرد فى خلال يومين شغل. اكتب نوع موبايلك ونسخة التطبيق (الإعدادات ← عن التطبيق)، وصورة شاشة لو فيه مشكلة.</p>
+    </section>
+    <section>
+      <h2><span class="n">02</span> أنقل بياناتى لموبايل جديد إزاى؟</h2>
+      <p>الإعدادات ← النسخ الاحتياطي والاستعادة ← «انقل لتليفون جديد»، واتبع الخطوات: على القديم بتعمل الملف وتبعته لنفسك (أو تحفظه على جوجل درايف)، وعلى الجديد بعد ما تنزّل طارة تفتح نفس الشاشة وتختار الملف. مفيش حساب، فالملف ده هو الطريقة الوحيدة.</p>
+    </section>
+    <section>
+      <h2><span class="n">03</span> مسحت التطبيق أو الموبايل ضاع — ممكن ترجّعوا بياناتى؟</h2>
+      <p>للأسف لأ. بياناتك على موبايلك بس، واحنا ما عندناش سيرفر ولا نسخة منها. علشان كده خُد نسخة احتياطية كل فترة، أو فعّل النسخة الأسبوعية على جوجل درايف بتاعك (طارة برو).</p>
+    </section>
+    <section>
+      <h2><span class="n">04</span> طارة برو — إدارة الاشتراك أو استرجاعه</h2>
+      <p>الشراء والتجديد والإلغاء بيتم من خلال Google Play أو App Store. للإلغاء: إعدادات حسابك فى المتجر ← الاشتراكات. على موبايل جديد أو بعد إعادة التثبيت: شاشة «طارة برو» ← «استرجاع شراء سابق» بنفس حساب المتجر. لو الاشتراك خلص، كل اللى سجّلته بيفضل على موبايلك وما بيتمسحش.</p>
+    </section>
+    <section>
+      <h2><span class="n">05</span> استرداد الفلوس</h2>
+      <p>طلبات الاسترداد بتتعمل من المتجر نفسه (Google Play أو Apple) لأنهم هما اللى بيحصّلوا — احنا ما بنشوفش بيانات الدفع.</p>
+    </section>
+    <section>
+      <h2><span class="n">06</span> التنبيهات مش بتوصل</h2>
+      <p>اتأكد إن الإشعارات مسموحة لطارة من إعدادات الموبايل، وإن «توفير البطارية» مش قافل التطبيق (على أندرويد: إعدادات البطارية ← طارة ← بدون قيود).</p>
+    </section>
+    <section>
+      <h2><span class="n">07</span> الخصوصية</h2>
+      <p>التطبيق ما بيجمعش عنك أى بيانات. التفاصيل فى <a href="./">سياسة الخصوصية</a>.</p>
+    </section>
+
+    <footer>نفس الأسئلة دى موجودة جوه التطبيق: الإعدادات ← المساعدة والدعم.</footer>
+  </div>
+
+  <!-- ═══════════════════ English ═══════════════════ -->
+  <div id="en" hidden dir="ltr">
+    <div class="thesis">
+      <p>Need help with Tara?</p>
+      <p class="sub">Email taraappsupport3@gmail.com — or see the questions below.</p>
+    </div>
+
+    <section>
+      <h2><span class="n">01</span> Contact us</h2>
+      <p>Email <span class="contact">taraappsupport3@gmail.com</span> — we reply within two working days. Please include your phone model and the app version (Settings → About), and a screenshot if something looks wrong.</p>
+    </section>
+    <section>
+      <h2><span class="n">02</span> How do I move my data to a new phone?</h2>
+      <p>Settings → Backups → “Move to a new phone”, and follow the steps: on the old phone you make the file and send it to yourself (or save it to Google Drive); on the new phone, after installing Tara, open the same screen and pick the file. There is no account, so that file is the only way.</p>
+    </section>
+    <section>
+      <h2><span class="n">03</span> I uninstalled the app or lost my phone — can you recover my data?</h2>
+      <p>Unfortunately not. Your data lives only on your phone; we have no server and no copy. Take a backup from time to time, or turn on the weekly backup to your own Google Drive (Tara Pro).</p>
+    </section>
+    <section>
+      <h2><span class="n">04</span> Tara Pro — managing or restoring a subscription</h2>
+      <p>Purchase, renewal and cancellation go through Google Play or the App Store. To cancel: your store account settings → Subscriptions. On a new phone or after reinstalling: the “Tara Pro” screen → “Restore a previous purchase”, with the same store account. If Pro ends, everything you recorded stays on your phone; nothing is deleted.</p>
+    </section>
+    <section>
+      <h2><span class="n">05</span> Refunds</h2>
+      <p>Refunds are requested from the store itself (Google Play or Apple), which handles the payment — we never see payment details.</p>
+    </section>
+    <section>
+      <h2><span class="n">06</span> Reminders don’t arrive</h2>
+      <p>Make sure notifications are allowed for Tara in the phone settings, and that battery saving is not stopping the app (Android: Battery settings → Tara → Unrestricted).</p>
+    </section>
+    <section>
+      <h2><span class="n">07</span> Privacy</h2>
+      <p>The app collects nothing about you. Details in the <a href="./">Privacy Policy</a>.</p>
+    </section>
+
+    <footer>The same help is inside the app: Settings → Help &amp; support.</footer>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var parts = {
+      ar: [document.getElementById('ar'), document.getElementById('h-ar'), document.getElementById('u-ar')],
+      en: [document.getElementById('en'), document.getElementById('h-en'), document.getElementById('u-en')]
+    };
+    var buttons = { ar: document.getElementById('btn-ar'), en: document.getElementById('btn-en') };
+
+    function show(lang) {
+      var other = lang === 'ar' ? 'en' : 'ar';
+      parts[lang].forEach(function (el) { el.hidden = false; });
+      parts[other].forEach(function (el) { el.hidden = true; });
+      buttons[lang].setAttribute('aria-pressed', 'true');
+      buttons[other].setAttribute('aria-pressed', 'false');
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    }
+
+    buttons.ar.addEventListener('click', function () { show('ar'); });
+    buttons.en.addEventListener('click', function () { show('en'); });
+
+    // Arabic is the app's own language, so it is what the page opens on;
+    // an English-reading visitor is one tap away.
+    show(document.documentElement.lang === 'en' ? 'en' : 'ar');
+  })();
+</script>
